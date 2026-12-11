@@ -244,7 +244,7 @@ $backup = Join-Path $stage 'previous'
 $rootFiles = @('vodka.exe', 'vodka-launcher.exe', 'LICENSE', 'README.md', 'CHANGELOG.md')
 $subfolders = @{
     'scripts' = '^get-runtimes\.ps1$'
-    'licenses' = '^(D3D12MA-(LICENSE|NOTICES)|VI-Ultrawide-CREDITS)\.txt$'
+    'licenses' = '^(D3D12MA-(LICENSE|NOTICES)|VI-Ultrawide-CREDITS|Noto-Sans-CJK-COPYING)\.txt$'
     'shader-replace' = '^[0-9a-f]{16}\.(compute|pixel|vertex|mesh)\.(dxil|views|interface)$'
 }
 $copies = [ordered]@{
@@ -255,6 +255,7 @@ $copies = [ordered]@{
     'licenses/D3D12MA-LICENSE.txt' = 'crates\larp-gpu\d3d12ma\LICENSE.txt'
     'licenses/D3D12MA-NOTICES.txt' = 'crates\larp-gpu\d3d12ma\NOTICES.txt'
     'licenses/VI-Ultrawide-CREDITS.txt' = 'crates\larp-ultrawide\CREDITS.txt'
+    'licenses/Noto-Sans-CJK-COPYING.txt' = 'third-party\noto-sans-cjk\COPYING'
 }
 
 # A release folder where someone installed runtimes or copied personal data is in use.
