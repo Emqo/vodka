@@ -1164,6 +1164,10 @@ mod tests {
                 if lang == Lang::En {
                     continue;
                 }
+                for part in ["label", "about"] {
+                    let key = format!("setting.{}.{part}", def.key);
+                    assert!(!in_lang(lang, &key, "").is_empty(), "{lang:?}: missing {key}");
+                }
                 let about = in_lang(lang, &format!("setting.{}.about", def.key), def.about);
                 let lines = overlay::wrap_in(lang, about, TEXT_WIDTH);
                 assert!(lines.len() <= ABOUT_ROWS, "{lang:?} {}: {lines:?}", def.key);
